@@ -16,6 +16,12 @@ const getMessagePlaceholder = (messageType) => {
   }
 }
 
+// ethers builds the EIP712Domain type from the domain and throws when it is also in the types
+const removeDomainType = (typedData) => {
+  const { EIP712Domain, ...types } = typedData.types
+  return { ...typedData, types }
+}
+
 const validateMessage = (message, messageType) => {
   if (messageType === 'hexMessage') {
     if (!ethers.utils.isHexString(message) || !(message.length % 2 === 0)) {
@@ -33,7 +39,8 @@ const validateMessage = (message, messageType) => {
       if (!parsedJSON.message) {
         return 'Missing message property'
       }
-      ethers.utils._TypedDataEncoder.hash(parsedJSON.domain, parsedJSON.types, parsedJSON.message)
+      const { domain, types, message: value } = removeDomainType(parsedJSON)
+      ethers.utils._TypedDataEncoder.hash(domain, types, value)
     } catch (e) {
       return e.message
     }
@@ -47,4 +54,4 @@ const validateMessage = (message, messageType) => {
   }
 }
 
-export { getMessagePlaceholder, validateMessage }
+export { getMessagePlaceholder, removeDomainType, validateMessage }

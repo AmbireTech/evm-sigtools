@@ -10,7 +10,7 @@ import { CgSpinnerTwoAlt } from 'react-icons/cg'
 import { scroller } from 'react-scroll'
 import Tippy from '@tippyjs/react'
 import 'tippy.js/dist/tippy.css'
-import { getMessagePlaceholder, validateMessage } from '../../helpers/messages'
+import { getMessagePlaceholder, removeDomainType, validateMessage } from '../../helpers/messages'
 
 import { TiWarningOutline } from 'react-icons/ti'
 import InfoAlert from '../InfoAlert/InfoAlert.js'
@@ -123,10 +123,11 @@ const VerifyForm = ({ selectedForm }) => {
         message:
           selectedMessageType === 'hexMessage'
             ? ethers.utils.arrayify(message)
-            : selectedMessageType === 'typedData'
-            ? null
-            : message,
-        typedData: selectedMessageType === 'typedData' ? JSON.parse(message) : null,
+            : selectedMessageType === 'humanMessage'
+            ? message
+            : null,
+        typedData: selectedMessageType === 'typedData' ? removeDomainType(JSON.parse(message)) : null,
+        finalDigest: selectedMessageType === 'finalDigest' ? message : null,
       })
         .then((isValid) => {
           setIsValid(isValid)

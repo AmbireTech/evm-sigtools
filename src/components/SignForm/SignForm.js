@@ -13,7 +13,7 @@ import { FaDice, FaInfo } from 'react-icons/fa'
 import { arrayify, hexlify } from 'ethers/lib/utils'
 
 import CopyButton from '../CopyButton/CopyButton.js'
-import { getMessagePlaceholder, validateMessage } from '../../helpers/messages'
+import { getMessagePlaceholder, removeDomainType, validateMessage } from '../../helpers/messages'
 
 import './SignForm.scss'
 import { MdIosShare } from 'react-icons/md'
@@ -119,7 +119,7 @@ const SignForm = ({ selectedForm, setShareModalLink }) => {
               setError('Sign error: Unable to sign typed data')
             }
           } else {
-            const parsedMessage = JSON.parse(message)
+            const parsedMessage = removeDomainType(JSON.parse(message))
             return signer._signTypedData(parsedMessage.domain, parsedMessage.types, parsedMessage.message)
           }
         }
