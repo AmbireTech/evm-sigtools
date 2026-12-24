@@ -123,10 +123,11 @@ const VerifyForm = ({ selectedForm }) => {
         message:
           selectedMessageType === 'hexMessage'
             ? ethers.utils.arrayify(message)
-            : selectedMessageType === 'typedData'
-            ? null
-            : message,
+            : selectedMessageType === 'humanMessage'
+            ? message
+            : null,
         typedData: selectedMessageType === 'typedData' ? JSON.parse(message) : null,
+        finalDigest: selectedMessageType === 'finalDigest' ? message : null,
       })
         .then((isValid) => {
           setIsValid(isValid)
